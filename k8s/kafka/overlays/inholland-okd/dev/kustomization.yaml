@@ -1,0 +1,17 @@
+# Kafka on the Inholland OKD cluster, dev namespace.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: group7-slowmill-dev
+resources:
+  - ../../../base
+patches:
+  # use the OKD block storage for the Kafka disk.
+- target:
+      group: kafka.strimzi.io
+      version: v1
+      kind: KafkaNodePool
+      name: dual-role
+  patch: |-
+    - op: add
+      path: /spec/storage/volumes/0/class
+      value: berry-storage-block

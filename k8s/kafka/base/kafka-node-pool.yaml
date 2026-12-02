@@ -1,0 +1,28 @@
+# One Kafka node that is both controller and broker.
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaNodePool
+metadata:
+  name: dual-role # name of the node pool.
+  labels:
+    strimzi.io/cluster: event-bus # name of the Kafka cluster this node pool belongs to.
+
+spec:
+  replicas: 1
+  roles:
+    - controller # The node is a controller, which manages the cluster metadata and coordinates the brokers.
+    - broker # The node is a broker, which stores and serves messages.
+  storage:
+    type: jbod
+    volumes:
+      - id: 0
+        type: persistent-claim
+        size: 2Gi
+        # The storage class is set per overlay.
+        deleteClaim: false
+        kraftMetadata: shared
+  resources:
+    requests:
+      cpu: 250m
+      memory: 1Gi
+    limits:
+      memory: 1536Mi

@@ -1,0 +1,39 @@
+# Kafka cluster "event-bus": shared settings (version, listener, config).
+# The nodes (pods) of this cluster are defined in kafka-node-pool.yaml.
+apiVersion: kafka.strimzi.io/v1
+kind: Kafka
+metadata:
+  name: event-bus # name of the Kafka cluster.
+spec:
+  kafka:
+    version: 4.3.2
+    listeners:
+      # Internal access only : event-bus-kafka-bootstrap:9092
+      - name: plain
+        port: 9092
+        type: internal
+        tls: false
+    config:
+      # Single node: every replication settings is 1.
+      offsets.topic.replication.factor: 1
+      transaction.state.log.replication.factor: 1
+      transaction.state.log.min.isr: 1
+      default.replication.factor: 1
+      min.insync.replicas: 1
+      # Topics are only created from Git (KafkaTopic resources)
+      auto.create.topics.enable: false
+  entityOperator:
+    topicOperator:
+      resources:
+        requests:
+          cpu: 50m
+          memory: 192Mi
+        limits:
+          memory: 384Mi
+    userOperator:
+      resources:
+        requests:
+          cpu: 50m
+          memory: 192Mi
+        limits:
+          memory: 384Mi
