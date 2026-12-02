@@ -1,0 +1,6 @@
+# Kafka topics on the Inholland OKD cluster, dev namespace.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: group7-slowmill-dev
+resources:
+  - ../../../base

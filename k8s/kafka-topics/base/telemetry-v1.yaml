@@ -1,0 +1,17 @@
+# Validated telemetry in the common format (Protobuf).
+# Producer: Normaliser & Validator.  
+# Consumers: Live Data Service, Data Logger, Maintenance, Optimisation.
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: telemetry.v1 # name of the Kafka topic.
+  labels:
+    strimzi.io/cluster: event-bus
+spec:
+  partitions: 1
+  replicas: 1
+  config:
+    retention.ms: 259200000 # 3 days
+    retention.bytes: 536870912 # 512 MB
+    segment.ms: 21600000 # 6 hours
+    segment.bytes: 67108864 # 64 MiB

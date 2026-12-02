@@ -1,0 +1,14 @@
+# All kafka topics of the event bus cluster are defined here.
+# Environmnet details are in the overlays.
+# Topics are created by Strimzi operator.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - telemetry-raw-v1.yaml
+  - telemetry-v1.yaml
+  - telemetry-dlq.yaml
+  - external-data-v1.yaml
+  - external-data-dlq.yaml
+  - access-events-v1.yaml
+  - alerts-v1.yaml
+

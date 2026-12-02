@@ -1,0 +1,18 @@
+# Dead letter queue: API responses that were received but could not be used.
+# Not for failed calls (timeouts, 5xx): those are logged and retried.
+# Producer: External Data Connector. 
+# Consumer: to be decided (open question #9).
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: external-data.dlq
+  labels:
+    strimzi.io/cluster: event-bus
+spec:
+  partitions: 1
+  replicas: 1
+  config:
+    retention.ms: 604800000     # 7 days
+    retention.bytes: 67108864   # 64 MiB
+    segment.ms: 86400000        # 1 day
+    segment.bytes: 16777216     # 16 MiB
