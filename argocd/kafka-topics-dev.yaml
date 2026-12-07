@@ -9,7 +9,7 @@ metadata:
     # Deleting this application also deletes the KafkaTopics it created.
     - resources-finalizer.argocd.argoproj.io
 spec:
-  project: default
+  project: paas-group7-slowmill
   source:
     repoURL: https://github.com/Minor2627/data-layer-gitops.git
     targetRevision: main
