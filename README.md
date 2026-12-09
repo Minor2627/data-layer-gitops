@@ -17,6 +17,7 @@ This repository is public: Argo CD reads it without a token.
 
 - `kafka` – Kafka cluster `event-bus` (Strimzi): one node, controller and broker.
 - `kafka-topics` – all Kafka topics of `event-bus`, one file per topic.
+- `plc-adapter` – the PLC adapter.
 
 Delete order: delete the `kafka-topics-dev` application **before** `kafka-dev`.
 The topic operator runs inside the Kafka cluster; without it, KafkaTopics stay in

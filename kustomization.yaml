@@ -5,3 +5,4 @@ kind: Kustomization
 resources:
   - argocd/kafka-dev.yaml
   - argocd/kafka-topics-dev.yaml
+  - argocd/plc-adapter-dev.yaml
