@@ -15,3 +15,26 @@ patches:
     - op: add
       path: /spec/storage/volumes/0/class
       value: berry-storage-block
+
+- target:
+    group: kafka.strimzi.io
+    version: v1 
+    kind: Kafka
+    name: event-bus
+  # the test op stops the build if listener 0 is not "plain", so the rule never lands on the wrong listener.
+  # pod selector{} = all pods in the policy's own namespace
+  patch: |-
+    - op: test  
+      path: /spec/kafka/listeners/0/name
+      value: plain
+    - op: add
+      path: /spec/kafka/listeners/0/networkPolicyPeers
+      value:
+        - podSelector: {}
+        - namespaceSelector:
+            matchExpressions:
+              - key: kubernetes.io/metadata.name
+                operator: In
+                values:
+                  - group12-slowmill-dev 
+                  - group2-slowmill-dev
