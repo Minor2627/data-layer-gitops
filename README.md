@@ -51,3 +51,8 @@ add its file to `argocd/` and list it in the root `kustomization.yaml`.
 
 The dry run checks the schema and permissions, but not the values inside
 `config` (Kafka checks those only after deployment). Never run `oc apply` on `k8s/` without `--dry-run`.
+
+## CI
+`.github/workflows/validate-manifests.yml` runs on every pull request and on `main`:
+
+It catches unknown or misplaced fields, It does not check permissions, quotas or immutable fields: keep running `oc apply --dry-run=server` before a PR.
