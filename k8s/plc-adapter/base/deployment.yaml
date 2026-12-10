@@ -26,20 +26,25 @@ spec:
           ports:
             - name: http
               containerPort: 8080
+         
           readinessProbe:
             httpGet:
               path: /health
               port: http
+         
           livenessProbe:
             httpGet:
               path: /health
               port: http
-            resources:
+         
+          resources:
             requests:
               cpu: 150m
               memory: 150Mi
             limits:
+              cpu: 500m
               memory: 350Mi
+         
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
