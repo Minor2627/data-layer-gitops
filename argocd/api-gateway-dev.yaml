@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: api-gateway-dev
+  namespace: group7-slowmill-argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: paas-group7-slowmill
+  source:
+    repoURL: https://github.com/Minor2627/data-layer-gitops.git
+    targetRevision: main
+    path: k8s/api-gateway/overlays/inholland-okd/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: group7-slowmill-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
