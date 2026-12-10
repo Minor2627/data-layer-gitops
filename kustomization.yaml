@@ -6,3 +6,7 @@ resources:
   - argocd/kafka-dev.yaml
   - argocd/kafka-topics-dev.yaml
   - argocd/plc-adapter-dev.yaml
+  - argocd/normaliser-dev.yaml
+  - argocd/external-data-connector-dev.yaml
+  - argocd/api-gateway-dev.yaml
+  - argocd/live-data-service-dev.yaml
