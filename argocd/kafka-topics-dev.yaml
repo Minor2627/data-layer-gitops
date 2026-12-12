@@ -5,9 +5,6 @@ kind: Application
 metadata:
   name: kafka-topics-dev
   namespace: group7-slowmill-argocd
-  finalizers:
-    # Deleting this application also deletes the KafkaTopics it created.
-    - resources-finalizer.argocd.argoproj.io
 spec:
   project: paas-group7-slowmill
   source:

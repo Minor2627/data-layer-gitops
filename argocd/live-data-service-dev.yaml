@@ -3,8 +3,6 @@ kind: Application
 metadata:
   name: live-data-service-dev
   namespace: group7-slowmill-argocd
-  finalizers:
-    - resources-finalizer.argocd.argoproj.io
 spec:
   project: paas-group7-slowmill
   source:
