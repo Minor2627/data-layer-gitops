@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../k8s/kafka/overlays/inholland-okd/dev
+  - ../../../k8s/kafka-topics/overlays/inholland-okd/dev
+  - ../../../k8s/plc-adapter/overlays/inholland-okd/dev
+  - ../../../k8s/normaliser/overlays/inholland-okd/dev
+  - ../../../k8s/external-data-connector/overlays/inholland-okd/dev
+  - ../../../k8s/api-gateway/overlays/inholland-okd/dev
+  - ../../../k8s/live-data-service/overlays/inholland-okd/dev
