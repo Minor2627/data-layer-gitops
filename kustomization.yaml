@@ -1,12 +1,6 @@
 # Entry point for the Paas "paas-bootstrap" Argo CD application (path: repo root).
-# Lists all Argo CD applications of this repo. Add new application files here.
+# Lists the Argo CD Applications of this repo: one per namespace.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - argocd/kafka-dev.yaml
-  - argocd/kafka-topics-dev.yaml
-  - argocd/plc-adapter-dev.yaml
-  - argocd/normaliser-dev.yaml
-  - argocd/external-data-connector-dev.yaml
-  - argocd/api-gateway-dev.yaml
-  - argocd/live-data-service-dev.yaml
+  - argocd/group7-slowmill-dev.yaml

@@ -7,13 +7,16 @@ This repository is public: Argo CD reads it without a token.
 
 ## Structure
 
-- `argocd/` – Argo CD Applications: what to deploy and where.
+- `kustomization.yaml` (root) – read by the Paas application `paas-bootstrap`; lists the Argo CD Applications in `argocd/`.
+- `argocd/` – Argo CD Applications: one per namespace (today only `group7-slowmill-dev`).
+- `envs/inholland-okd/<env>/` – everything deployed to one namespace: a list of component overlays. The Application of that namespace points here.
 - `k8s/<component>/base/` – the component, the same in every environment.
-- `k8s/<component>/overlays/inholland-okd/<env>/` – differences for the university cluster. Only `dev` is used: dev, test and showcase share one quota.
+- `k8s/<component>/overlays/inholland-okd/<env>/` – differences for the university cluster, including the image tag (`newTag`). Only `dev` is used: dev, test and showcase share one quota.
 - `k8s/<component>/overlays/aks/` – placeholder for the advised Azure (AKS) setup.
-- `kustomization.yaml` (root) – lists all Argo CD Applications of this repository.
 
 ## Components
+
+All components are listed in `envs/inholland-okd/dev/kustomization.yaml`.
 
 - `kafka` – Kafka cluster `event-bus` (Strimzi): one node, controller and broker.
 - `kafka-topics` – all Kafka topics of `event-bus`, one file per topic.
@@ -23,7 +26,18 @@ This repository is public: Argo CD reads it without a token.
 - `api-gateway` – the API gateway.
 - `live-data-service` – the live data service.
 
-Delete order: delete the `kafka-topics-dev` application **before** `kafka-dev`.
+## How deployment works (Argo CD)
+
+1. `paas-bootstrap` (managed by the teacher) reads the root `kustomization.yaml` and creates the Applications in `argocd/`.
+2. `group7-slowmill-dev` reads `envs/inholland-okd/dev` and deploys everything in it to the namespace `group7-slowmill-dev`.
+3. A merge to `main` is deployed automatically within a few minutes. Never run `oc apply` without `--dry-run` for this repository: change Git.
+
+- Add a component: create `k8s/<component>/` and add its overlay to `envs/inholland-okd/dev/kustomization.yaml`.
+- Use another namespace (test, showcase): create `envs/inholland-okd/<env>/`, add one Application to `argocd/` and list it in the root `kustomization.yaml`.
+- The Applications have no `resources-finalizer`: deleting an Application leaves its objects running.
+- Removing a line from `envs/inholland-okd/dev/kustomization.yaml` deletes that component from the cluster (prune).
+
+Removing Kafka: remove `kafka-topics` first (one pull request), then `kafka` (next pull request).
 The topic operator runs inside the Kafka cluster; without it, KafkaTopics stay in
 "Terminating" because their finalizer is never removed.
 
@@ -31,12 +45,6 @@ The topic operator runs inside the Kafka cluster; without it, KafkaTopics stay i
 
 Every allowed client (slowmill teams) can read and write all topics, and create or delete topics.
 New topics: pull request to `k8s/kafka-topics/`, never through the Kafka Admin API.
-
-## How to register an application (Argo CD)
-
-Desired setup: the Paas points Argo CD to this repository. Argo CD reads the root
-`kustomization.yaml`, which lists every file in `argocd/`. To add an application,
-add its file to `argocd/` and list it in the root `kustomization.yaml`.
 
 ## Naming
 
@@ -46,13 +54,15 @@ add its file to `argocd/` and list it in the root `kustomization.yaml`.
 
 ## Check before you push
 
-    oc kustomize k8s/<component>/overlays/inholland-okd/dev
-    oc apply --dry-run=server -k k8s/<component>/overlays/inholland-okd/dev
+    oc kustomize envs/inholland-okd/dev
+    oc apply --dry-run=server -k envs/inholland-okd/dev
 
 The dry run checks the schema and permissions, but not the values inside
-`config` (Kafka checks those only after deployment). Never run `oc apply` on `k8s/` without `--dry-run`.
+`config` (Kafka checks those only after deployment).
 
 ## CI
-`.github/workflows/validate-manifests.yml` runs on every pull request and on `main`:
 
-It catches unknown or misplaced fields, It does not check permissions, quotas or immutable fields: keep running `oc apply --dry-run=server` before a PR.
+`.github/workflows/validate-manifests.yml` runs on every pull request and on `main`.
+It runs kubeconform on every component overlay, every `envs/` folder and the root.
+It catches unknown or misplaced fields. It does not check permissions, quotas or
+immutable fields: keep running `oc apply --dry-run=server` before a pull request.
