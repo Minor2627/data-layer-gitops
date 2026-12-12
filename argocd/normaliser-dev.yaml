@@ -3,8 +3,6 @@ kind: Application
 metadata:
   name: normaliser-dev
   namespace: group7-slowmill-argocd
-  finalizers:
-    - resources-finalizer.argocd.argoproj.io
 spec:
   project: paas-group7-slowmill
   source:

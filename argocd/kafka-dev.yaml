@@ -4,9 +4,6 @@ kind: Application
 metadata:
   name: kafka-dev
   namespace: group7-slowmill-argocd
-  finalizers:
-    # Deleting this application also deletes the Kafka resources it created.
-    - resources-finalizer.argocd.argoproj.io
 spec:
   project: paas-group7-slowmill
   source:
