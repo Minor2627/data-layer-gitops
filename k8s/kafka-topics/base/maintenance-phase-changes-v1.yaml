@@ -1,0 +1,17 @@
+# Phase changes of the devices, from the maintenance team (group 2).
+# Producers: maintenance team
+# Consumer: 
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: maintenance.phase-changes.v1
+  labels:
+    strimzi.io/cluster: event-bus
+spec:
+  partitions: 1
+  replicas: 1
+  config:
+    retention.ms: 604800000     # 7 days
+    retention.bytes: 67108864   # 64 MiB
+    segment.ms: 86400000        # 1 day
+    segment.bytes: 16777216     # 16 MiB

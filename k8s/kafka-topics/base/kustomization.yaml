@@ -11,4 +11,6 @@ resources:
   - external-data-dlq.yaml
   - access-events-v1.yaml
   - alerts-v1.yaml
+  - maintenance-phase-changes-v1.yaml
+  - maintenance-sensor-status-v1.yaml
 
