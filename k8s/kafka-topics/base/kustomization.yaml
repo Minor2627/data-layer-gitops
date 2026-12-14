@@ -12,3 +12,8 @@ resources:
   - access-events-v1.yaml
   - alerts-v1.yaml
 
+  - eeo-mode-commands-v1.yaml
+  - eeo-mode-results-v1.yaml
+  - eeo-setpoints-v1.yaml
+  - eeo-plc-writes-v1.yaml
+  - eeo-plc-acks-v1.yaml
