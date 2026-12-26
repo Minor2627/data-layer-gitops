@@ -13,11 +13,12 @@ resources:
   - alerts-v1.yaml
 
   - eeo-mode-commands-v1.yaml
-  - eeo-mode-results-v1.yaml
-  - eeo-setpoints-v1.yaml
-  - eeo-plc-writes-v1.yaml
-  - eeo-plc-acks-v1.yaml
   - eeo-mode-commands-dlq.yaml
-  - eeo-setpoints-dlq.yaml
-  - eeo-plc-writes-dlq.yaml
+  - eeo-mode-results-v1.yaml
+  - eeo-mode-results-dlq.yaml
+  - eeo-plc-acks-v1.yaml
   - eeo-plc-acks-dlq.yaml
+  - eeo-plc-writes-v1.yaml
+  - eeo-plc-writes-dlq.yaml
+  - eeo-setpoints-v1.yaml
+  - eeo-setpoints-dlq.yaml
