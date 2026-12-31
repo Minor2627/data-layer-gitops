@@ -1,5 +1,7 @@
 # Kafka UI: shows the topics and messages of Kafka in the browser.
 # Open it with: oc port-forward deployment/kafka-ui 8081:8080 -n group7-slowmill-dev
+# Kafka UI has no login. Nobody can connect to it, because default-deny blocks all pods.
+# Do not add a Route or a network policy for it without a login.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
