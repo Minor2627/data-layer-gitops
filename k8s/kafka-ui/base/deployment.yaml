@@ -4,8 +4,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: kafka-ui
-  labels:
-    app.kubernetes.io/name: kafka-ui
+
 spec:
   replicas: 1
   selector:

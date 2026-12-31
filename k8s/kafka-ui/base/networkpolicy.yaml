@@ -3,13 +3,12 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: kafka-ui
-  labels:
-    app.kubernetes.io/name: kafka-ui
+
 spec:
   podSelector:
     matchLabels:
       app.kubernetes.io/name: kafka-ui
   policyTypes:
     - Ingress
-  ## # There is no list of allowed pods below. So the default is to deny all ingress traffic.
+  # There is no list of allowed pods below. So the default is to deny all ingress traffic.
 
