@@ -16,7 +16,7 @@ spec:
     volumes:
       - id: 0
         type: persistent-claim
-        size: 2Gi
+        size: 5Gi
         # The storage class is set per overlay.
         deleteClaim: false
         kraftMetadata: shared
