@@ -1,0 +1,65 @@
+# Kafka UI: shows the topics and messages of Kafka in the browser.
+# Open it with: oc port-forward deployment/kafka-ui 8081:8080 -n group7-slowmill-dev
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka-ui
+  labels:
+    app.kubernetes.io/name: kafka-ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kafka-ui
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: kafka-ui
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: kafka-ui
+          image: ghcr.io/kafbat/kafka-ui:v1.5.1
+          env:
+            - name: KAFKA_CLUSTERS_0_NAME
+              value: event-bus
+            - name: KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS
+              value: event-bus-kafka-bootstrap:9092
+            # Only look: nobody can delete a topic or send a message here.
+            - name: KAFKA_CLUSTERS_0_READONLY
+              value: "true"
+            # Java may use half of the memory limit for its data.
+            - name: JAVA_OPTS
+              value: "-XX:MaxRAMPercentage=50"
+          ports:
+            - name: http
+              containerPort: 8080
+          # Java starts slowly: wait up to 150 seconds before the other checks begin.
+          startupProbe:
+            httpGet:
+              path: /actuator/health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              cpu: 500m
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]

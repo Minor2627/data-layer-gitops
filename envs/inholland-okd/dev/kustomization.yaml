@@ -9,3 +9,4 @@ resources:
   - ../../../k8s/api-gateway/overlays/inholland-okd/dev
   - ../../../k8s/live-data-service/overlays/inholland-okd/dev
   - ../../../k8s/azurite/overlays/inholland-okd/dev
+  - ../../../k8s/kafka-ui/overlays/inholland-okd/dev
