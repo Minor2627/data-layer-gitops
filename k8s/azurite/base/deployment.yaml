@@ -1,21 +1,28 @@
 apiVersion: apps/v1
 kind: Deployment
+
 metadata:
   name: azurite
-  labels:
-    app.kubernetes.io/name: azurite
+
 spec:
   replicas: 1
-  # Stop the old pod before the new one starts: two pods must not use the same disk.
+  # two pods must not use the same disk,
+  # old one stops first.
   strategy:
     type: Recreate
+
   selector:
     matchLabels:
+      # to find the pod and check how many 
+      # replicas are running.
       app.kubernetes.io/name: azurite
+    
   template:
     metadata:
+      # the label of the pod.
       labels:
         app.kubernetes.io/name: azurite
+    
     spec:
       securityContext:
         runAsNonRoot: true
@@ -43,13 +50,15 @@ spec:
           ports:
             - name: blob
               containerPort: 10000
-          # Azurite has no health page, so we only check if the port is open.
+          
           readinessProbe:
             tcpSocket:
               port: blob
+
           livenessProbe:
             tcpSocket:
               port: blob
+
           resources:
             requests:
               cpu: 100m
@@ -57,6 +66,7 @@ spec:
             limits:
               cpu: 500m
               memory: 512Mi
+
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -64,6 +74,7 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /data
+
       volumes:
         - name: data
           persistentVolumeClaim:
