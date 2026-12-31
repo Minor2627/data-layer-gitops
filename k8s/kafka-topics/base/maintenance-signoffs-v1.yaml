@@ -1,0 +1,15 @@
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: maintenance.signoffs.v1
+  labels:
+    strimzi.io/cluster: event-bus
+spec:
+  partitions: 1
+  replicas: 1
+  # 30 days; the sign-offs themselves stay in the database
+  config:
+    retention.ms: 2592000000
+    retention.bytes: 67108864   # 64 MiB
+    segment.ms: 86400000        # 1 day
+    segment.bytes: 16777216     # 16 MiB

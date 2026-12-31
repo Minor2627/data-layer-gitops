@@ -1,6 +1,3 @@
-# Sensor status of the devices, from the maintenance team (group 2).
-# Producers: maintenance team
-# Consumer: 
 apiVersion: kafka.strimzi.io/v1
 kind: KafkaTopic
 metadata:
