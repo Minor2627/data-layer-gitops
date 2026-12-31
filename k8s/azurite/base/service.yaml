@@ -1,0 +1,15 @@
+# A fixed address inside the cluster: http://azurite.group7-slowmill-dev.svc:10000
+# There is no Route, so it cannot be reached from the internet.
+apiVersion: v1
+kind: Service
+metadata:
+  name: azurite
+  labels:
+    app.kubernetes.io/name: azurite
+spec:
+  selector:
+    app.kubernetes.io/name: azurite
+  ports:
+    - name: blob
+      port: 10000
+      targetPort: blob
