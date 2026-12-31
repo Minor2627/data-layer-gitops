@@ -20,7 +20,7 @@ resources:
   - maintenance-health-limits-v1.yaml
   - maintenance-signoffs-v1.yaml
   - maintenance-db-writer-dlq.yaml
-  - maintenance-dead-letter-v1.yaml
+  - maintenance-dlq.yaml
   - maintenance-alerts.yaml
   - maintenance-biofouling-state-v1.yaml
   - maintenance-corrosion-state-v1.yaml
