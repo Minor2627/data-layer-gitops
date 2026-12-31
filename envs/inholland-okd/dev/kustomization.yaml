@@ -10,3 +10,4 @@ resources:
   - ../../../k8s/live-data-service/overlays/inholland-okd/dev
   - ../../../k8s/azurite/overlays/inholland-okd/dev
   - ../../../k8s/kafka-ui/overlays/inholland-okd/dev
+  - ../../../k8s/network-policies/overlays/inholland-okd/dev

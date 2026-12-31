@@ -27,6 +27,7 @@ All components are listed in `envs/inholland-okd/dev/kustomization.yaml`.
 - `api-gateway` – the API gateway.
 - `live-data-service` – the live data service.
 - `azurite` – the Azurite blob storage emulator.
+-  `network-policies` – by default, nobody can connect to a pod.
 
 ## How deployment works (Argo CD)
 
