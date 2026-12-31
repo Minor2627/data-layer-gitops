@@ -1,6 +1,8 @@
 # One Kafka node that is both controller and broker.
+# How many nodes, how much disk and how much memory?
 apiVersion: kafka.strimzi.io/v1
 kind: KafkaNodePool
+
 metadata:
   name: dual-role # name of the node pool.
   labels:
@@ -11,15 +13,18 @@ spec:
   roles:
     - controller # The node is a controller, which manages the cluster metadata and coordinates the brokers.
     - broker # The node is a broker, which stores and serves messages.
+  
   storage:
     type: jbod
     volumes:
       - id: 0
         type: persistent-claim
-        size: 5Gi
         # The storage class is set per overlay.
+        size: 5Gi
+        # Keep the disk and the messages when Kafka is removed.
         deleteClaim: false
         kraftMetadata: shared
+       
   resources:
     requests:
       cpu: 250m

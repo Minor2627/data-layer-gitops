@@ -1,6 +1,6 @@
 # API access log.
 # Producer: API Gateway. 
-# Consumer: Data Logger.
+# Consumer: ?
 apiVersion: kafka.strimzi.io/v1
 kind: KafkaTopic
 metadata:

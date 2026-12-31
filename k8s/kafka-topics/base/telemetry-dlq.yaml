@@ -1,6 +1,6 @@
 # Dead letter queue: raw telemetry messages the Normaliser could not process.
-# Producer: Normaliser & Validator.
-# Consumer: to be decided (open question #9).
+# Producer: Normaliser
+# Consumer: tbd.
 apiVersion: kafka.strimzi.io/v1
 kind: KafkaTopic
 metadata:
