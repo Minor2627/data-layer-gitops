@@ -2,8 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: plc-adapter
-  labels:
-    app.kubernetes.io/name: plc-adapter
 spec:
   replicas: 1
   selector:

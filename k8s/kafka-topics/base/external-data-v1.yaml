@@ -1,6 +1,6 @@
 # External data (for example weather and sea state).
 # Producer: External Data Connector. 
-# Consumer: Data Logger, Maintenance, Optimisation.
+# Consumer: Live Service, Maintenance, Optimisation.
 apiVersion: kafka.strimzi.io/v1
 kind: KafkaTopic
 metadata:

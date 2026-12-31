@@ -1,6 +1,6 @@
 # Validated telemetry in the common format (Protobuf).
-# Producer: Normaliser & Validator.  
-# Consumers: Live Data Service, Data Logger, Maintenance, Optimisation.
+# Producer: Normaliser 
+# Consumers: Live Data Service, Maintenance, Optimisation.
 apiVersion: kafka.strimzi.io/v1
 kind: KafkaTopic
 metadata:

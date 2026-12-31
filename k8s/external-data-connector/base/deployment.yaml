@@ -2,13 +2,13 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: external-data-connector
-  labels:
-    app.kubernetes.io/name: external-data-connector
+
 spec:
   replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: external-data-connector
+      
   template:
     metadata:
       labels:

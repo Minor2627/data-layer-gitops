@@ -1,13 +1,14 @@
 # The disk of Azurite.
 apiVersion: v1
 kind: PersistentVolumeClaim
+
 metadata:
   name: azurite-data
-  labels:
-    app.kubernetes.io/name: azurite
+  
   annotations:
     # Argo CD does not delete this disk when Azurite is removed from Git.
     argocd.argoproj.io/sync-options: Prune=false
+    
 spec:
   # The storage class is set per overlay.
   accessModes:

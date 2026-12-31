@@ -20,11 +20,14 @@ All components are listed in `envs/inholland-okd/dev/kustomization.yaml`.
 
 - `kafka` – Kafka cluster `event-bus` (Strimzi): one node, controller and broker.
 - `kafka-topics` – all Kafka topics of `event-bus`, one file per topic.
+- `kafka-ui` – the Kafka UI.
 - `plc-adapter` – the PLC adapter.
 - `normaliser` – the normaliser.
 - `external-data-connector` – the external data connector.
 - `api-gateway` – the API gateway.
 - `live-data-service` – the live data service.
+- `azurite` – the Azurite blob storage emulator.
+-  `network-policies` – by default, nobody can connect to a pod.
 
 ## How deployment works (Argo CD)
 
