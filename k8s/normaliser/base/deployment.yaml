@@ -2,13 +2,13 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: normaliser
-  labels:
-    app.kubernetes.io/name: normaliser
+
 spec:
   replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: normaliser
+      
   template:
     metadata:
       labels:
