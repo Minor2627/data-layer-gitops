@@ -21,7 +21,6 @@ resources:
   - maintenance-signoffs-v1.yaml
   - maintenance-db-writer-dlq.yaml
   - maintenance-dlq.yaml
-  - maintenance-alerts.yaml
   - maintenance-biofouling-state-v1.yaml
   - maintenance-corrosion-state-v1.yaml
   - maintenance-oil-degradation-state-v1.yaml
