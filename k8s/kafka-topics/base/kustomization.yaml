@@ -12,6 +12,22 @@ resources:
   - access-events-v1.yaml
   - alerts-v1.yaml
 
+  - maintenance-phase-changes-v1.yaml
+  - maintenance-sensor-status-v1.yaml
+  - maintenance-part-damage-v1.yaml
+  - maintenance-degradation-points-v1.yaml
+  - maintenance-rul-forecasts-v1.yaml
+  - maintenance-health-limits-v1.yaml
+  - maintenance-signoffs-v1.yaml
+  - maintenance-db-writer-dlq.yaml
+  - maintenance-dlq.yaml
+  - maintenance-biofouling-state-v1.yaml
+  - maintenance-corrosion-state-v1.yaml
+  - maintenance-oil-degradation-state-v1.yaml
+  - maintenance-seal-wear-state-v1.yaml
+  - maintenance-miner-accumulator-state-v1.yaml
+  - maintenance-degradation-estimates-v1.yaml
+
   - eeo-mode-commands-v1.yaml
   - eeo-mode-commands-dlq.yaml
   - eeo-mode-results-v1.yaml

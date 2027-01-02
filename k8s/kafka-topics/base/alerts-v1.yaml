@@ -1,5 +1,5 @@
 # Alerts from all teams in the shared alert format.
-# Producers: Maintenance team 
+# Producers: Maintenance team
 # Consumer: ?
 apiVersion: kafka.strimzi.io/v1
 kind: KafkaTopic
