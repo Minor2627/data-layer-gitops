@@ -4,6 +4,6 @@ resources:
   - deployment.yaml
 
 configMapGenerator:
-    - name: normaliser-settings
-      envs:
-        - settings.env
+  - name: normaliser-settings
+    envs:
+      - settings.env
