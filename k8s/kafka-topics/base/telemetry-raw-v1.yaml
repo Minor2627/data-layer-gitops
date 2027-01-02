@@ -1,17 +1,22 @@
 # Raw telemetry as read from the source, before mapping and validation.
 # Producer: PLC Adapter. 
-# Consumer: Normaliser & Validator.
+# Consumer: Normaliser.
 apiVersion: kafka.strimzi.io/v1
 kind: KafkaTopic
+
 metadata:
   name: telemetry.raw.v1
   labels:
     strimzi.io/cluster: event-bus
+
 spec:
   partitions: 1
   replicas: 1
   config:
+    # ms or bytes. The topic is deleted when either limit is reached.
     retention.ms: 259200000     # 3 days
     retention.bytes: 536870912  # 512 MiB
+
+    # ms or bytes. new segment is created when either limit is reached.
     segment.ms: 21600000        # 6 hours
     segment.bytes: 67108864     # 64 MiB

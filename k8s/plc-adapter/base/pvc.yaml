@@ -1,0 +1,13 @@
+# The disk with the log files of the machine.
+# The files are copied by hand. not via Git.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: plc-adapter-logs
+spec:
+  # The storage class is set per overlay.
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi

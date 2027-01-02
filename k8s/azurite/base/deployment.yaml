@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: azurite
+
+spec:
+  replicas: 1
+  # two pods must not use the same disk,
+  # old one stops first.
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      # to find the pod and check how many 
+      # replicas are running.
+      app.kubernetes.io/name: azurite
+    
+  template:
+    metadata:
+      # the label of the pod.
+      labels:
+        app.kubernetes.io/name: azurite
+    
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: azurite
+          image: mcr.microsoft.com/azure-storage/azurite:3.38.0
+          command: ["azurite-blob"]
+          args:
+            - --blobHost
+            - 0.0.0.0
+            - --location
+            - /data
+            # Read the account name from the path (/slowmill)
+            - --disableProductStyleUrl
+            - --disableTelemetry
+          env:
+            # The secret is created by hand. 
+            - name: AZURITE_ACCOUNTS
+              valueFrom:
+                secretKeyRef:
+                  name: azurite-account
+                  key: accounts
+          ports:
+            - name: blob
+              containerPort: 10000
+          
+          readinessProbe:
+            tcpSocket:
+              port: blob
+
+          livenessProbe:
+            tcpSocket:
+              port: blob
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 150Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: azurite-data

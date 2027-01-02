@@ -1,7 +1,10 @@
+# Alerts from all teams in the shared alert format.
+# Producers: Maintenance team
+# Consumer: ?
 apiVersion: kafka.strimzi.io/v1
 kind: KafkaTopic
 metadata:
-  name: alerts
+  name: alerts.v1
   labels:
     strimzi.io/cluster: event-bus
 spec:

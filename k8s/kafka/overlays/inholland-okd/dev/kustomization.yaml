@@ -1,6 +1,7 @@
 # Kafka on the Inholland OKD cluster, dev namespace.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
+
 namespace: group7-slowmill-dev
 resources:
   - ../../../base
@@ -21,8 +22,8 @@ patches:
     version: v1 
     kind: Kafka
     name: event-bus
-  # the test op stops the build if listener 0 is not "plain", so the rule never lands on the wrong listener.
-  # pod selector{} = all pods in the policy's own namespace
+  # Stops the build if the first listener is not "plain", so the rule never lands on the wrong one.
+  # An empty podSelector means: all pods in our own namespace.
   patch: |-
     - op: test  
       path: /spec/kafka/listeners/0/name

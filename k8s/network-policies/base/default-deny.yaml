@@ -1,0 +1,14 @@
+# By default, nobody can connect to a pod in this namespace.
+# # A pod that needs connections gets its own rule.
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+
+metadata:
+  name: default-deny # the name of the rule.
+
+spec:
+  podSelector: {} # applies to all pods in the namespace.
+  policyTypes:
+    - Ingress # incoming closed. 
+  

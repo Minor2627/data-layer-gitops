@@ -2,10 +2,13 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: plc-adapter
-  labels:
-    app.kubernetes.io/name: plc-adapter
+
 spec:
   replicas: 1
+  # default is rolling update.
+  strategy:
+    type: Recreate
+
   selector:
     matchLabels:
       app.kubernetes.io/name: plc-adapter
@@ -23,6 +26,9 @@ spec:
       containers:
         - name: plc-adapter
           image: ghcr.io/minor2627/data-layer-plc-adapter
+          envFrom:
+            - configMapRef:
+                name: plc-adapter-settings
           ports:
             - name: http
               containerPort: 8080
@@ -49,3 +55,15 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop: ["ALL"]
+          
+          volumeMounts:
+            - name: logs
+              mountPath: /logs
+        
+      volumes:
+            - name: logs
+              persistentVolumeClaim:
+                claimName: plc-adapter-logs
+    
+      
+           
