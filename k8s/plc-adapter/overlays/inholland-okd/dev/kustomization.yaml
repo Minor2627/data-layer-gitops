@@ -6,3 +6,13 @@ resources:
 images:
   - name: ghcr.io/minor2627/data-layer-plc-adapter
     newTag: sha-af86527
+
+# The type of disk in the cluster.
+patches:
+  - target:
+      kind: PersistentVolumeClaim
+      name: plc-adapter-logs
+    patch: |-
+      - op: add
+        path: /spec/storageClassName
+        value: berry-storage-block
